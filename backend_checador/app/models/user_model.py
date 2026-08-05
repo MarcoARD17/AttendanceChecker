@@ -36,7 +36,7 @@ class User(db.Model):
             "id": self.id,
             "name": self.name,
             "email": self.email,
-            "face_image": self.face_image,
+            "faces": [face.to_dict() for face in self.faces],
             "role": self.role,
             "state": self.state,
             "area_id": self.area_id,

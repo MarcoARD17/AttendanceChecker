@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify
 
-from app.models.user import User
+from app.models.user_model import User
 
 from app.controllers.user_controller import (
     create_user,
@@ -12,7 +12,7 @@ from app.controllers.user_controller import (
     delete_user
 )
 
-from app.controllers.user_face_controller import add_faces
+from app.controllers.user_face_controller import add_faces, delete_user_faces
 
 user_bp = Blueprint("users", __name__, url_prefix="/users")
 
@@ -26,8 +26,9 @@ def register():
 
     data = request.form
 
-    images = request.files.getlist("faces")
+    images = request.files.getlist("image")
 
+    
     if len(images) < 5:
         return jsonify({
             "error": "At least 5 face images are required."
@@ -40,7 +41,7 @@ def register():
 
     user = create_user(data)
 
-    add_faces(user.id, images)
+    add_faces(user.id,user.name, images)
 
     return jsonify({
         "msg":"User created successfully.",
@@ -49,7 +50,7 @@ def register():
 
 
 # ===============================
-# Login
+# Login con email y password
 # ===============================
 
 @user_bp.route("/login", methods=["POST"])
@@ -162,12 +163,11 @@ def get_all():
 def delete(user_id):
 
     user = delete_user(user_id)
-
-    if user:
-
+    if user:       
         return jsonify({
             "msg":"User deleted."
         }),200
+    
 
     return jsonify({
         "msg":"User not found."

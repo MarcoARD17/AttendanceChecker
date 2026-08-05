@@ -1,4 +1,4 @@
-from app.models.area import Area
+from app.models.area_model import Area
 from app.database.db import db
 
 def create_area(data):

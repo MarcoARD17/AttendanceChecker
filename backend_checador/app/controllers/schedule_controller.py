@@ -1,4 +1,4 @@
-from app.models.schedule import Schedule
+from app.models.schedule_model import Schedule
 from app.database.db import db
 
 

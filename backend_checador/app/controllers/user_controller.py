@@ -1,4 +1,4 @@
-from app.models.user import User
+from app.models.user_model import User
 from app.database.db import db
 
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -7,6 +7,8 @@ from flask_jwt_extended import create_access_token
 import os
 from uuid import uuid4
 from datetime import datetime
+
+from app.controllers.user_face_controller import delete_user_faces
 
 
 # ===========================
@@ -91,7 +93,7 @@ def update_face(user_id, image_file):
 
     image_file.save(image_path)
 
-    user.face_image = image_path
+    user.faces = image_path
 
     db.session.commit()
 
@@ -141,9 +143,8 @@ def delete_user(user_id):
     if not user:
         return None
 
-    if os.path.exists(user.face_image):
-        os.remove(user.face_image)
 
+    delete_user_faces(user_id)
     db.session.delete(user)
     db.session.commit()
 

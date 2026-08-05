@@ -1,4 +1,4 @@
-from app.models.permission import Permission
+from app.models.permission_model import Permission
 from app.database.db import db
 
 

@@ -1,4 +1,4 @@
-from app.models.attendance import Attendance
+from app.models.attendance_model import Attendance
 from app.database.db import db
 
 
