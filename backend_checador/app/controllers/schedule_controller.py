@@ -1,14 +1,14 @@
 from app.models.schedule_model import Schedule
 from app.database.db import db
+from datetime import datetime
 
 
 def create_schedule(data):
 
     schedule = Schedule(
-        user_id=data["user_id"],
-        day_of_week=data["day_of_week"],
-        start_time=data["start_time"],
-        end_time=data["end_time"]
+        days_of_week=data["days_of_week"],
+        start_time=datetime.strptime(data["start_time"], "%H:%M:%S").time(),
+        end_time=datetime.strptime(data["end_time"], "%H:%M:%S").time()
     )
 
     db.session.add(schedule)
@@ -21,10 +21,6 @@ def get_schedules():
 
     return Schedule.query.all()
 
-
-def get_user_schedule(user_id):
-
-    return Schedule.query.filter_by(user_id=user_id).all()
 
 
 def update_schedule(schedule_id, updated_data):

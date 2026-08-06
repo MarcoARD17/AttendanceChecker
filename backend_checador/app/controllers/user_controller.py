@@ -3,7 +3,6 @@ from app.database.db import db
 
 from werkzeug.security import check_password_hash, generate_password_hash
 from flask_jwt_extended import create_access_token
-
 import os
 from uuid import uuid4
 from datetime import datetime
@@ -39,6 +38,7 @@ def create_user(data):
         password=generate_password_hash(data["password"]),
         role=data.get("role", "employee"),
         state="active",
+        schedule_id=data["schedule_id"],
         area_id=data["area_id"]
     )
 
@@ -75,8 +75,8 @@ def update_user(user_id, updated_data):
 # ===========================
 # Update Face
 # ===========================
-
-def update_face(user_id, image_file):
+#De momento, no usarlos
+""" def update_face(user_id, image_file):
 
     user = User.query.get(user_id)
 
@@ -97,7 +97,7 @@ def update_face(user_id, image_file):
 
     db.session.commit()
 
-    return user
+    return user """
 
 
 # ===========================

@@ -81,7 +81,7 @@ def get_user_faces(user_id):
 # ==================================
 # Delete one face
 # ==================================
-
+#Tampoco creo usar este de momento
 def delete_face(face_id):
 
     face = UserFace.query.get(face_id)

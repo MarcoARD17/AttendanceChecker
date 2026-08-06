@@ -3,7 +3,6 @@ from flask import Blueprint, jsonify, request
 from app.controllers.schedule_controller import (
     create_schedule,
     get_schedules,
-    get_user_schedule,
     update_schedule,
     delete_schedule
 )
@@ -37,15 +36,6 @@ def get_all():
         schedule.to_dict() for schedule in schedules
     ]),200
 
-
-@schedule_bp.route("/user/<int:user_id>", methods=["GET"])
-def get_by_user(user_id):
-
-    schedules = get_user_schedule(user_id)
-
-    return jsonify([
-        schedule.to_dict() for schedule in schedules
-    ]),200
 
 
 @schedule_bp.route("/<int:schedule_id>", methods=["PUT"])

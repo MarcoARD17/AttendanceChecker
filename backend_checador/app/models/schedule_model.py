@@ -6,13 +6,8 @@ class Schedule(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
 
-    user_id = db.Column(
-        db.Integer,
-        db.ForeignKey("users.id"),
-        nullable=False
-    )
 
-    day_of_week = db.Column(db.Integer, nullable=False)
+    days_of_week = db.Column(db.String(20), nullable=False)
     # 1 = Monday
     # 2 = Tuesday
     # ...
@@ -26,13 +21,16 @@ class Schedule(db.Model):
 
     updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
 
+    #Relationship
+
+    users = db.relationship("User", backref="schedule", lazy=True)
+
     def to_dict(self):
         return {
             "id": self.id,
-            "user_id": self.user_id,
-            "day_of_week": self.day_of_week,
-            "start_time": self.start_time,
-            "end_time": self.end_time,
+            "days_of_week": self.days_of_week,
+            "start_time": self.start_time.strftime("%H:%M:%S"),
+            "end_time": self.end_time.strftime("%H:%M:%S"),
             "created_at": self.created_at,
             "updated_at": self.updated_at
         }

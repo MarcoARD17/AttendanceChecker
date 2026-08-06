@@ -13,8 +13,12 @@ from app.controllers.user_controller import (
 )
 
 from app.controllers.user_face_controller import add_faces, delete_user_faces
+from checador_ia.core.face_service import FaceRecognitionService
+
 
 user_bp = Blueprint("users", __name__, url_prefix="/users")
+face_service=FaceRecognitionService()
+
 
 
 # ===============================
@@ -28,11 +32,11 @@ def register():
 
     images = request.files.getlist("image")
 
-    
-    if len(images) < 5:
-        return jsonify({
-            "error": "At least 5 face images are required."
-        }),400
+    reply = face_service.validate_registration(images) #Mandamos a llamar la validacion de caras, nos regresa un dict con mensaje y si es bueno
+
+    if(reply['success']==False):
+        return jsonify({"error": reply["message"]}),400
+        
 
     if User.query.filter_by(email=data["email"]).first():
         return jsonify({

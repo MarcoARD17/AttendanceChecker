@@ -1,11 +1,18 @@
 from flask import Blueprint, jsonify, request
+from checador_ia.core.face_service import FaceRecognitionService
 
 from app.controllers.attendance_controller import (
     get_attendance,
     get_user_attendance,
     update_attendance,
-    delete_attendance
+    delete_attendance,
+
+    create_attendance_in,
+    update_attendance_out
 )
+from app.controllers.attendance_face_controller import identify_user
+face_service=FaceRecognitionService()
+
 
 attendance_bp = Blueprint(
     "attendance",
@@ -13,6 +20,53 @@ attendance_bp = Blueprint(
     url_prefix="/attendance"
 )
 
+@attendance_bp.route("/register/check-in", methods=["POST"])
+def register_checkin():
+
+    image = request.files["image"]
+
+    result = identify_user(image)
+
+    if not result["success"]:
+        return jsonify(result), 401
+
+    attendance = create_attendance_in({
+        "user_id": result["user_id"]
+    })
+
+    if isinstance(attendance, dict):
+        return jsonify({
+            "msg": attendance["message"]
+        }), 401
+
+    return jsonify({
+        "msg": "Attendance created successfully.",
+        "attendance": attendance.to_dict()
+    }), 201
+
+@attendance_bp.route("/register/check-out", methods=["PUT"])
+def register_checkout():
+
+    image = request.files["image"]
+
+    result = identify_user(image)
+
+    if not result["success"]:
+        return jsonify(result), 401
+
+    attendance = update_attendance_out(
+        result["user_id"]
+    )
+
+    if attendance is None:
+        return jsonify({
+            "msg": "No open attendance found."
+        }), 404
+
+    return jsonify({
+        "msg": "Check-out registered successfully.",
+        "attendance": attendance.to_dict()
+    }), 200
 
 @attendance_bp.route("/", methods=["GET"])
 def get_all():

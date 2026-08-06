@@ -1,13 +1,21 @@
 from app.models.attendance_model import Attendance
 from app.database.db import db
+from datetime import datetime
 
 
-def create_attendance(data):
+def create_attendance_in(data):
+    attendance = Attendance.query.filter_by(
+    user_id=data["user_id"],
+    check_out=None
+    ).first()
+
+    if attendance:
+        attendance={"status":False, "message":"The user already has an active attendance."}
+        return attendance
 
     attendance = Attendance(
         user_id=data["user_id"],
-        check_in=data.get("check_in"),
-        check_out=data.get("check_out")
+        check_in=datetime.now()
     )
 
     db.session.add(attendance)
@@ -15,6 +23,21 @@ def create_attendance(data):
 
     return attendance
 
+def update_attendance_out(user_id):
+
+    attendance = Attendance.query.filter_by(
+        user_id=user_id,
+        check_out=None
+    ).first()
+
+    if attendance is None:
+        return None
+
+    attendance.check_out = datetime.now()
+
+    db.session.commit()
+
+    return attendance
 
 def get_attendance():
 

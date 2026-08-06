@@ -20,14 +20,14 @@ class User(db.Model):
 
     area_id = db.Column(db.Integer, db.ForeignKey("areas.id"), nullable=False)
 
+    schedule_id = db.Column(db.Integer, db.ForeignKey("schedules.id"), nullable=False)
+
     created_at = db.Column(db.DateTime, default=datetime.now)
 
     updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
 
     # Relationships
     attendances = db.relationship("Attendance", backref="user", lazy=True)
-
-    schedules = db.relationship("Schedule", backref="user", lazy=True)
 
     permissions = db.relationship("Permission", backref="user", lazy=True)
 
@@ -40,6 +40,7 @@ class User(db.Model):
             "role": self.role,
             "state": self.state,
             "area_id": self.area_id,
+            "schedule_id": self.schedule_id,
             "created_at": self.created_at,
             "updated_at": self.updated_at
         }
