@@ -2,6 +2,7 @@ from app.models.user_face_model import UserFace
 from app.database.db import db
 import os
 from uuid import uuid4
+from core.embeddings import build_user_embedding
 
 
 # ==================================
@@ -19,6 +20,8 @@ def add_face(user_id,  image_file):
     image_path = os.path.join(image_folder, image_name)
 
     image_file.save(image_path)
+
+
 
     face = UserFace(
         user_id=user_id,
@@ -40,20 +43,29 @@ def add_faces(user_id, user_name, image_files):
     saved_faces = []
 
     image_folder = os.path.join("storage", "faces", user_name)
-
     os.makedirs(image_folder, exist_ok=True)
+
+    embedding_folder = os.path.join(image_folder, "embeddings")
+    os.makedirs(embedding_folder, exist_ok=True)
+
+    embedding_path = os.path.join(embedding_folder, f"{user_name}.pkl")
+
 
     counter=0
 
     for image in image_files:
-        counter+=1
-
+        counter += 1
         image_name = f"{user_name}_{user_id}_{counter}.jpg"
-
         image_path = os.path.join(image_folder, image_name)
 
-        image.save(image_path)
+        # Reseteamos el stream antes de guardar
+        image.stream.seek(0)
+        image.save(image_path)   # Una sola vez
 
+         # Verificar que se guardó correctamente (opcional)
+        if os.path.getsize(image_path) == 0:
+            raise Exception(f"La imagen {image_name} se guardó vacía")
+        
         face = UserFace(
             user_id=user_id,
             image_path=image_path
@@ -63,10 +75,12 @@ def add_faces(user_id, user_name, image_files):
 
         saved_faces.append(face)
 
+    print("Hola antes de el embedding. Le mandare lo siguiente", image_folder," y ", embedding_path)
+    build_user_embedding(image_folder, embedding_path)
     db.session.commit()
     print("COMIT HECHO")
 
-    return saved_faces
+    return {"faces": saved_faces, "embedding_path": embedding_path}
 
 
 # ==================================

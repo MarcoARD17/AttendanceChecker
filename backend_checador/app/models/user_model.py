@@ -14,6 +14,9 @@ class User(db.Model):
 
     # Path where the face image is stored
     faces = db.relationship("UserFace", backref="user", lazy=True, cascade="all, delete-orphan")
+
+    embedding_path = db.Column(db.String(255), nullable=False)
+
     role = db.Column(db.String(20), default="employee")
 
     state = db.Column(db.String(20), default="active")

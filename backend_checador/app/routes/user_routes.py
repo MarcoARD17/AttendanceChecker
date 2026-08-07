@@ -13,7 +13,8 @@ from app.controllers.user_controller import (
 )
 
 from app.controllers.user_face_controller import add_faces, delete_user_faces
-from checador_ia.core.face_service import FaceRecognitionService
+from core.face_service import FaceRecognitionService
+
 
 
 user_bp = Blueprint("users", __name__, url_prefix="/users")
@@ -27,30 +28,27 @@ face_service=FaceRecognitionService()
 
 @user_bp.route("/register", methods=["POST"])
 def register():
-
     data = request.form
-
     images = request.files.getlist("image")
 
-    reply = face_service.validate_registration(images) #Mandamos a llamar la validacion de caras, nos regresa un dict con mensaje y si es bueno
-
-    if(reply['success']==False):
-        return jsonify({"error": reply["message"]}),400
-        
+    reply = face_service.validate_registration(images)
+    if not reply["success"]:
+        return jsonify({"error": reply["message"]}), 400
 
     if User.query.filter_by(email=data["email"]).first():
-        return jsonify({
-            "error":"Email already exists."
-        }),400
+        return jsonify({"error": "Email already exists."}), 400
 
     user = create_user(data)
+    result = add_faces(user.id, user.name, images)   # ya guarda imágenes y embedding
+    embedding_path = result["embedding_path"]
 
-    add_faces(user.id,user.name, images)
+    # Actualizar usuario con la ruta del embedding
+    update_user(user.id, {"embedding_path": embedding_path})
 
     return jsonify({
-        "msg":"User created successfully.",
-        "user":user.to_dict()
-    }),201
+        "msg": "User created successfully.",
+        "user": user.id
+    }), 201
 
 
 # ===============================

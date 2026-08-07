@@ -36,6 +36,7 @@ def create_user(data):
         name=data["name"],
         email=data["email"],
         password=generate_password_hash(data["password"]),
+        embedding_path="",
         role=data.get("role", "employee"),
         state="active",
         schedule_id=data["schedule_id"],

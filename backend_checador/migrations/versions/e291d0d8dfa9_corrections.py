@@ -1,8 +1,8 @@
-"""Corrective migration
+"""Corrections
 
-Revision ID: 300207770805
+Revision ID: e291d0d8dfa9
 Revises: 
-Create Date: 2026-08-05 18:13:09.833041
+Create Date: 2026-08-06 23:01:52.833364
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = '300207770805'
+revision = 'e291d0d8dfa9'
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -40,6 +40,7 @@ def upgrade():
     sa.Column('name', sa.String(length=100), nullable=False),
     sa.Column('email', sa.String(length=100), nullable=False),
     sa.Column('password', sa.String(length=255), nullable=False),
+    sa.Column('embedding_path', sa.String(length=255), nullable=False),
     sa.Column('role', sa.String(length=20), nullable=True),
     sa.Column('state', sa.String(length=20), nullable=True),
     sa.Column('area_id', sa.Integer(), nullable=False),

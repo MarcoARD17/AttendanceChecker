@@ -1,0 +1,9 @@
+setup.py
+checador_ia.egg-info/PKG-INFO
+checador_ia.egg-info/SOURCES.txt
+checador_ia.egg-info/dependency_links.txt
+checador_ia.egg-info/top_level.txt
+core/__init__.py
+core/embeddings.py
+core/face_service.py
+core/image_utils.py

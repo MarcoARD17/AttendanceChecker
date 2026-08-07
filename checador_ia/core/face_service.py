@@ -1,6 +1,6 @@
 from deepface import DeepFace
-
-
+import numpy as np
+import cv2
 class FaceRecognitionService:
 
     def __init__(
@@ -16,68 +16,46 @@ class FaceRecognitionService:
     # Detect one face
     # ==========================================
 
-    def detect_face(self, image_path):
-
+    def detect_face(self, image_data):
+        """
+        Detecta caras en una imagen a partir de sus bytes.
+        image_data: bytes de la imagen (contenido binario).
+        Retorna un dict con 'success' y 'message'.
+        """
         try:
+            # Convertir bytes a array numpy para OpenCV
+            nparr = np.frombuffer(image_data, np.uint8)
+            img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
+            if img is None:
+                return {"success": False, "message": "No se pudo decodificar la imagen"}
 
+            # Usar DeepFace con la imagen como array
             faces = DeepFace.extract_faces(
-                img_path=image_path,
+                img_path=img,
                 detector_backend=self.detector_backend,
                 enforce_detection=True
             )
-
             if len(faces) == 0:
-
-                return {
-                    "success": False,
-                    "message": "No face detected."
-                }
-
+                return {"success": False, "message": "No se detectó ninguna cara"}
             if len(faces) > 1:
-
-                return {
-                    "success": False,
-                    "message": "More than one face detected."
-                }
-
-            return {
-                "success": True,
-                "message": "Valid image."
-            }
-
+                return {"success": False, "message": "Se detectó más de una cara"}
+            return {"success": True, "message": "Imagen válida"}
         except Exception as e:
+            return {"success": False, "message": str(e)}
 
-            return {
-                "success": False,
-                "message": str(e)
-            }
+    def validate_registration(self, image_files):
+        if len(image_files) < 5:
+            return {"success": False, "message": "Se requieren al menos cinco imágenes"}
 
-    # ==========================================
-    # Registration validation
-    # ==========================================
-
-    def validate_registration(self, image_paths):
-
-        if len(image_paths) < 5:
-
-            return {
-                "success": False,
-                "message": "At least five images are required."
-            }
-
-        for image in image_paths:
-
-            result = self.detect_face(image)
-
+        for image in image_files:
+            # Leer bytes sin consumir el stream definitivamente
+            image_bytes = image.read()
+            # Restaurar el stream para que pueda ser usado después (por ejemplo, al guardar)
+            image.stream.seek(0)
+            result = self.detect_face(image_bytes)
             if not result["success"]:
-
                 return result
-
-        return {
-            "success": True,
-            "message": "Registration images are valid."
-        }
-
+        return {"success": True, "message": "Todas las imágenes son válidas"}
     # ==========================================
     # Compare two faces
     # ==========================================

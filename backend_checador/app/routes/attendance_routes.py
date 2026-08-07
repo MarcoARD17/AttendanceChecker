@@ -1,5 +1,5 @@
 from flask import Blueprint, jsonify, request
-from checador_ia.core.face_service import FaceRecognitionService
+from core.face_service import FaceRecognitionService
 
 from app.controllers.attendance_controller import (
     get_attendance,
