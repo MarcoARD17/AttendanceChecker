@@ -1,4 +1,3 @@
-// src/navigation/AppNavigator.tsx
 import React, { useEffect, useState } from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -14,6 +13,15 @@ import UserDetailScreen from '../screens/UserDetailScreen';
 
 // Pantallas de usuario
 import UserHomeScreen from '../screens/UserHomeScreen';
+
+// Pantalla de asistencia (compartida)
+import AttendanceScreen from '../screens/AttendanceScreen'; // ← AGREGAR ESTA LÍNEA
+
+
+import AreaListScreen from '../screens/AreaListScreen';
+import AreaFormScreen from '../screens/AreaFormScreen';
+import ScheduleListScreen from '../screens/ScheduleListScreen';
+import ScheduleFormScreen from '../screens/ScheduleFormScreen';
 
 const Stack = createStackNavigator();
 
@@ -56,12 +64,29 @@ export default function AppNavigator() {
         cardStyle: { backgroundColor: '#fff' }
       }}
     >
+      {/* Pantallas de autenticación */}
       <Stack.Screen name="Login" component={LoginScreen} />
+
+      {/* Pantallas de Admin */}
       <Stack.Screen name="AdminHome" component={AdminHomeScreen} />
       <Stack.Screen name="RegisterUser" component={RegisterUserScreen} />
       <Stack.Screen name="UserList" component={UserListScreen} />
       <Stack.Screen name="UserDetail" component={UserDetailScreen} />
+
+      {/* Pantallas de Usuario */}
       <Stack.Screen name="UserHome" component={UserHomeScreen} />
+
+      {/* Pantalla de Asistencia (compartida) */}
+      <Stack.Screen 
+        name="Attendance" 
+        component={AttendanceScreen}
+        options={{ headerShown: false }}
+      />
+
+      <Stack.Screen name="AreaList" component={AreaListScreen} />
+<Stack.Screen name="AreaForm" component={AreaFormScreen} />
+<Stack.Screen name="ScheduleList" component={ScheduleListScreen} />
+<Stack.Screen name="ScheduleForm" component={ScheduleFormScreen} />
     </Stack.Navigator>
   );
 }

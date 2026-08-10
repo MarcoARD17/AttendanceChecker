@@ -22,60 +22,60 @@ attendance_bp = Blueprint(
 
 @attendance_bp.route("/register/check-in", methods=["POST"])
 def register_checkin():
+    if "image" not in request.files:
+        return jsonify({"success": False, "message": "No se recibió ninguna imagen."}), 400
 
     image = request.files["image"]
 
-    result = identify_user(image)
+    try:
+        result = identify_user(image)
+    except Exception as e:
+        return jsonify({
+            "success": False,
+            "message": f"Error al procesar la imagen: {str(e)}"
+        }), 500
 
     if not result["success"]:
         return jsonify(result), 401
 
-    attendance = create_attendance_in({
-        "user_id": result["user_id"]
-    })
+    attendance = create_attendance_in({"user_id": result["user_id"]})
 
     if isinstance(attendance, dict):
-        return jsonify({
-            "msg": attendance["message"]
-        }), 401
+        return jsonify({"msg": attendance["message"]}), 401
 
     return jsonify({
         "msg": "Attendance created successfully.",
         "attendance": attendance.to_dict()
     }), 201
 
+
 @attendance_bp.route("/register/check-out", methods=["PUT"])
 def register_checkout():
+    if "image" not in request.files:
+        return jsonify({"success": False, "message": "No se recibió ninguna imagen."}), 400
 
     image = request.files["image"]
 
-    result = identify_user(image)
+    try:
+        result = identify_user(image)
+    except Exception as e:
+        return jsonify({
+            "success": False,
+            "message": f"Error al procesar la imagen: {str(e)}"
+        }), 500
 
     if not result["success"]:
         return jsonify(result), 401
 
-    attendance = update_attendance_out(
-        result["user_id"]
-    )
+    attendance = update_attendance_out(result["user_id"])
 
     if attendance is None:
-        return jsonify({
-            "msg": "No open attendance found."
-        }), 404
+        return jsonify({"msg": "No open attendance found."}), 404
 
     return jsonify({
         "msg": "Check-out registered successfully.",
         "attendance": attendance.to_dict()
     }), 200
-
-@attendance_bp.route("/", methods=["GET"])
-def get_all():
-
-    attendance = get_attendance()
-
-    return jsonify([
-        item.to_dict() for item in attendance
-    ]),200
 
 
 @attendance_bp.route("/user/<int:user_id>", methods=["GET"])
