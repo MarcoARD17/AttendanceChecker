@@ -14,16 +14,16 @@ from app.controllers.user_face_controller import delete_user_faces
 # Authentication
 # ===========================
 
+from flask_jwt_extended import create_access_token
+
 def login_user(email, password):
-
     user = User.query.filter_by(email=email).first()
-
+    
     if user and check_password_hash(user.password, password):
-
-        access_token = create_access_token(identity=user.id)
-
+        # Asegurar que identity sea string
+        access_token = create_access_token(identity=str(user.id))
         return access_token
-
+    
     return None
 
 

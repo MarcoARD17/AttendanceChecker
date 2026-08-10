@@ -1,4 +1,5 @@
 from flask import Blueprint, request, jsonify
+from flask_jwt_extended import jwt_required, get_jwt_identity
 
 from app.models.user_model import User
 
@@ -174,3 +175,18 @@ def delete(user_id):
     return jsonify({
         "msg":"User not found."
     }),404
+
+@user_bp.route("/me", methods=["GET"])
+@jwt_required()  # Asegurar que está decorado
+def get_current_user():
+    try:
+        user_id = get_jwt_identity()  # Esto devuelve string
+        # Convertir a int para buscar en BD
+        user = get_user(int(user_id))
+        
+        if not user:
+            return jsonify({"msg": "User not found"}), 404
+        
+        return jsonify(user.to_dict()), 200
+    except Exception as e:
+        return jsonify({"msg": str(e)}), 401
