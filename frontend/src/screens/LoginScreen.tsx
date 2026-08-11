@@ -55,23 +55,7 @@ export default function LoginScreen({ navigation }: any) {
 
 
 
-      <TouchableOpacity
-        className="bg-gradient-to-r from-[#040669] to-[#8B5CF6] py-5 rounded-2xl mb-4 flex-row items-center justify-center"
-        style={{ 
-          shadowColor: '#6366A1', 
-          shadowOffset: { width: 0, height: 6 }, 
-          shadowOpacity: 0.4, 
-          shadowRadius: 12,
-          elevation: 8 
-        }}
-        onPress={()=>navigation.navigate('RegisterUser')}
-        activeOpacity={0.8}
-      >
-        <Icon name="face" size={28} color="white" />
-        <Text className="text-black text-center font-bold text-lg ml-3">
-          Registrar Register user
-        </Text>
-      </TouchableOpacity>
+
             {/* Botón principal: Asistencia Facial */}
       <TouchableOpacity
         className="bg-gradient-to-r from-[#040669] to-[#8B5CF6] py-5 rounded-2xl mb-4 flex-row items-center justify-center"

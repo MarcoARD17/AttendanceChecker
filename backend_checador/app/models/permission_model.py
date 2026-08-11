@@ -18,7 +18,7 @@ class Permission(db.Model):
 
     reason = db.Column(db.Text, nullable=False)
 
-    status = db.Column(db.String(20), default="Pending")
+    status = db.Column(db.String(20), default="pending")
 
     created_at = db.Column(db.DateTime, default=datetime.now)
 

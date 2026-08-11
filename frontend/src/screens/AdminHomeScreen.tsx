@@ -81,19 +81,13 @@ export default function AdminHomeScreen({ navigation }: any) {
           color="#14B8A6"
         />
 
-        <MenuCard
-          icon="calendar-today"
-          title="Asistencias del día"
-          description="Ver registros del día actual"
-          onPress={() => navigation.navigate('TodayAttendance')}
-          color="#F59E0B"
-        />
+
 
         <MenuCard
           icon="history"
           title="Historial de usuario"
           description="Consultar historial por empleado"
-          onPress={() => navigation.navigate('UserHistory')}
+          onPress={() => navigation.navigate('UserListScreen')}
           color="#8B5CF6"
         />
 
@@ -104,6 +98,14 @@ export default function AdminHomeScreen({ navigation }: any) {
           onPress={() => navigation.navigate('PermissionList')}
           color="#F472B6"
         />
+
+<MenuCard
+  icon="business"
+  title="Historial por área"
+  description="Consultar historial por departamento"
+  onPress={() => navigation.navigate('AreaAttendanceHistory')}
+  color="#EC4899"
+/>
 
         {/* Botón de cerrar sesión (estilo consistente con la app) */}
         <TouchableOpacity

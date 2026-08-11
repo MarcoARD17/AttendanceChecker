@@ -3,6 +3,7 @@ from app.database.db import db
 import os
 from uuid import uuid4
 from core.embeddings import build_user_embedding
+import shutil  # 👈 agregar este import arriba del archivo
 
 
 # ==================================
@@ -116,14 +117,15 @@ def delete_face(face_id):
 # Delete every face of a user
 # ==================================
 
+# user_face_controller.py
+
 def delete_user_faces(user_id):
 
     faces = UserFace.query.filter_by(user_id=user_id).all()
-    folder= None
+    folder = None
 
     for face in faces:
         folder = os.path.dirname(face.image_path)
-
 
         if os.path.exists(face.image_path):
             os.remove(face.image_path)
@@ -133,6 +135,9 @@ def delete_user_faces(user_id):
     db.session.commit()
 
     if folder and os.path.exists(folder):
-        os.rmdir(folder)
+        try:
+            shutil.rmtree(folder)  # 👈 borra la carpeta completa, incluyendo /embeddings
+        except OSError as e:
+            print(f"No se pudo eliminar la carpeta {folder}: {e}")
 
-    return True 
+    return True

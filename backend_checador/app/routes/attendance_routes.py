@@ -8,7 +8,11 @@ from app.controllers.attendance_controller import (
     delete_attendance,
 
     create_attendance_in,
-    update_attendance_out
+    update_attendance_out,
+
+    get_today_attendance,          # 👈 nuevo
+    get_user_attendance_history,   # 👈 nuevo
+    get_area_attendance_history,   # 👈 nuevo
 )
 from app.controllers.attendance_face_controller import identify_user
 face_service=FaceRecognitionService()
@@ -121,3 +125,34 @@ def delete(attendance_id):
     return jsonify({
         "message":"Attendance deleted."
     }),200
+
+
+# ... tus rutas existentes ...
+
+@attendance_bp.route("/today", methods=["GET"])
+def today():
+    attendance = get_today_attendance()
+
+    return jsonify([
+        item.to_dict() for item in attendance
+    ]), 200
+
+
+@attendance_bp.route("/history/user/<int:user_id>", methods=["GET"])
+def user_history(user_id):
+    period = request.args.get("period", "month")
+    attendance = get_user_attendance_history(user_id, period)
+
+    return jsonify([
+        item.to_dict() for item in attendance
+    ]), 200
+
+
+@attendance_bp.route("/history/area/<int:area_id>", methods=["GET"])
+def area_history(area_id):
+    period = request.args.get("period", "month")
+    attendance = get_area_attendance_history(area_id, period)
+
+    return jsonify([
+        item.to_dict() for item in attendance
+    ]), 200

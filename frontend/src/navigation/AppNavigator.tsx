@@ -17,11 +17,22 @@ import UserHomeScreen from '../screens/UserHomeScreen';
 // Pantalla de asistencia (compartida)
 import AttendanceScreen from '../screens/AttendanceScreen'; // ← AGREGAR ESTA LÍNEA
 
-
 import AreaListScreen from '../screens/AreaListScreen';
 import AreaFormScreen from '../screens/AreaFormScreen';
 import ScheduleListScreen from '../screens/ScheduleListScreen';
 import ScheduleFormScreen from '../screens/ScheduleFormScreen';
+
+import PermissionListScreen from '../screens/PermissionListScreen';
+import RequestPermissionScreen from '../screens/RequestPermissionScreen';
+import MyPermissionsScreen from '../screens/MyPermissionsScreen';
+
+import DepartmentHistoryScreen from '../screens/DepartmentHistoryScreen';
+import MyHistoryScreen from "../screens/MyHistoryScreen";
+import TodayAttendanceScreen from '@/screens/TodayAttendanceScreen';
+import UserAttendanceHistoryScreen from '@/screens/UserAttendanceHistoryScreen';
+import AreaAttendanceHistoryScreen from '@/screens/AreaAttendanceHistoryScreen';
+import EditPermissionScreen from '@/screens/EditPermissionScreen';
+import UserEditScreen from '../screens/UserEditScreen';
 
 const Stack = createStackNavigator();
 
@@ -87,6 +98,22 @@ export default function AppNavigator() {
 <Stack.Screen name="AreaForm" component={AreaFormScreen} />
 <Stack.Screen name="ScheduleList" component={ScheduleListScreen} />
 <Stack.Screen name="ScheduleForm" component={ScheduleFormScreen} />
+
+
+<Stack.Screen name="PermissionList" component={PermissionListScreen} />
+<Stack.Screen name="RequestPermission" component={RequestPermissionScreen} />
+<Stack.Screen name="MyPermissions" component={MyPermissionsScreen} />
+
+<Stack.Screen name="DepartmentHistory" component={DepartmentHistoryScreen} />
+<Stack.Screen name="MyHistory" component={MyHistoryScreen} />
+
+<Stack.Screen name="TodayAttendance" component={TodayAttendanceScreen} />
+<Stack.Screen name="UserAttendanceHistory" component={UserAttendanceHistoryScreen} />
+<Stack.Screen name="AreaAttendanceHistory" component={AreaAttendanceHistoryScreen} />
+<Stack.Screen name="EditPermission" component={EditPermissionScreen} />
+
+<Stack.Screen name="UserEdit" component={UserEditScreen} />
+
     </Stack.Navigator>
   );
 }

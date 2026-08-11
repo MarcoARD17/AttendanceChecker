@@ -9,7 +9,7 @@ def create_permission(data):
         start_date=data["start_date"],
         end_date=data["end_date"],
         reason=data["reason"],
-        status=data.get("status", "Pending")
+        
     )
 
     db.session.add(permission)
@@ -27,7 +27,9 @@ def get_user_permissions(user_id):
 
     return Permission.query.filter_by(user_id=user_id).all()
 
-
+# controller
+def get_permission(permission_id):
+    return Permission.query.get(permission_id)
 def update_permission(permission_id, updated_data):
 
     permission = Permission.query.get(permission_id)

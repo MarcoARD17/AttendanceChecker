@@ -5,6 +5,7 @@ from app.controllers.permission_controller import (
     get_permissions,
     get_user_permissions,
     update_permission,
+    get_permission,
     delete_permission
 )
 
@@ -81,3 +82,13 @@ def delete(permission_id):
     return jsonify({
         "message":"Permission deleted."
     }),200
+
+
+@permission_bp.route("/<int:permission_id>", methods=["GET"])
+def get_one(permission_id):
+    permission = get_permission(permission_id)
+
+    if not permission:
+        return jsonify({"message": "Permission not found."}), 404
+
+    return jsonify(permission.to_dict()), 200
